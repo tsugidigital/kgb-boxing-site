@@ -475,7 +475,7 @@ footer{position:relative;overflow:hidden;background:#000;isolation:isolate;paddi
 .worn,.kgb,.giant,.hero h1,.band h2,.hy .word,.hc h2,.gorman,.stat b,.rec dd,.plan .amt,.ex b,.pane .cost,.sec h2{
   -webkit-mask-image:url(assets/tex/scratch.png);mask-image:url(assets/tex/scratch.png);-webkit-mask-size:620px;mask-size:620px}
 .kgb .sl,.stat b,.rec dd,.plan.top .amt,.ex b,.pane .cost{color:transparent;
-  background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.42) 100%),url(assets/tex/paint-red.webp) 0 0/760px;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.42) 100%),url(assets/tex/paint-red-l.webp) 0 0/760px;
   -webkit-background-clip:text;background-clip:text}
 .kgb .l:nth-child(2) .sl{background-position:0 0,-310px -120px}.kgb .l:nth-child(3) .sl{background-position:0 0,-560px -40px}
 .hero{background:#0b0a09 url(assets/tex/grunge-dark.webp) 0 0/880px}
@@ -574,7 +574,7 @@ footer{position:relative;overflow:hidden;background:#000;isolation:isolate;paddi
 /* ===== 06 ask us (PULSE ref: a slashed paint block behind the form) ===== */
 .ask{position:relative;overflow:hidden;isolation:isolate}
 .ask .slash{position:absolute;z-index:-1;top:0;bottom:0;right:-5%;width:58%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);
-  background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0)),url(assets/tex/paint-red.webp) 0 0/760px;opacity:.9;
+  background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0)),url(assets/tex/paint-red-l.webp) 0 0/760px;opacity:.9;
   -webkit-mask-image:url(assets/tex/scratch.png);mask-image:url(assets/tex/scratch.png);-webkit-mask-size:620px;mask-size:620px}
 .askw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,90px);align-items:start}
 .askl h2{font:italic 900 clamp(72px,8.5vw,150px)/.84 var(--disp);text-transform:uppercase;margin:14px 0 24px}
@@ -602,7 +602,7 @@ footer{position:relative;overflow:hidden;background:#000;isolation:isolate;paddi
 .bfine{color:var(--dim);line-height:1.6}
 body.locked{overflow:hidden}
 .pc .amt,.askl h2,.fdone b,.bhead h2{-webkit-mask-image:url(assets/tex/scratch.png);mask-image:url(assets/tex/scratch.png);-webkit-mask-size:620px;mask-size:620px}
-.pc .amt{color:transparent;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.42) 100%),url(assets/tex/paint-red.webp) 0 0/760px;-webkit-background-clip:text;background-clip:text}
+.pc .amt{color:transparent;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.42) 100%),url(assets/tex/paint-red-l.webp) 0 0/760px;-webkit-background-clip:text;background-clip:text}
 @media (max-width:980px){.askw{grid-template-columns:1fr}.ask .slash{width:100%;right:0;top:40%;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%)}}
 @media (max-width:640px){.fgrid{grid-template-columns:1fr}.askways li{flex-direction:column;align-items:flex-start;gap:6px}}
 
@@ -853,6 +853,37 @@ a.soc:hover{border-color:var(--y);background:var(--y)}
   .bold{height:clamp(220px,64vw,300px)}
 }
 
+/* ===== phone pass 2: shorter page, smoother loading ===== */
+img.fade{opacity:0}
+img.fin{animation:imgIn .55s ease}
+@keyframes imgIn{from{opacity:0}to{opacity:1}}
+@media (max-width:760px){
+  .sec{padding:64px 0}
+  .head{margin-bottom:28px}
+  /* classes: compact rows */
+  .crow a{grid-template-columns:58px minmax(0,1fr) 36px;gap:12px;padding:14px 0}
+  .crow .thumb{width:58px;height:58px;border-radius:9px}
+  .crow .name{font-size:clamp(32px,9vw,40px)}
+  .crow .when{font-size:13px;gap:3px}
+  .crow .when .mono{font-size:11px}
+  .crow .arr{width:36px;height:36px;font-size:14px}
+  /* women & kids: side by side, swipe */
+  .duo{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:0;padding:0 var(--pad);scroll-padding-inline:var(--pad)}
+  .duo::-webkit-scrollbar{display:none}
+  .duo .pane{scroll-snap-align:start;border-radius:18px;padding:min(62vw,280px) 22px 26px}
+  .pane + .pane{border-left:0}
+  .pane .word{font-size:84px}
+  .duo-swipe{margin:14px 0 8px}
+  /* footer: the menu already has these links */
+  .fcols > nav{display:none}
+  .fcols{padding-bottom:30px}
+  /* no live blur behind fixed bars on phones: it costs every scrolled frame */
+  .nav.solid{background:rgba(11,10,9,.96);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mcta{background:rgba(11,10,9,.96);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .gorman{background-image:url(assets/kieran/ring-red-m.webp)}
+}
+@media (prefers-reduced-motion:reduce){img.fin{animation:none}}
+
 [hidden]{display:none!important}
 .logo img,.fbrand img{mix-blend-mode:normal}
 .bold img{-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(180deg,transparent 18%,#000 48%);-webkit-mask-composite:source-in;
@@ -863,7 +894,7 @@ a.soc:hover{border-color:var(--y);background:var(--y)}
 <body>
 <header class="nav" id="nav">
   <div class="in">
-    <a class="logo" href="#top" aria-label="Kieran Gorman Boxing, home"><img src="assets/kieran/logo-t.png" alt="" width="62" height="56"><span>Kieran Gorman<br>Boxing Gym</span></a>
+    <a class="logo" href="#top" aria-label="Kieran Gorman Boxing, home"><img src="assets/kieran/logo-t.webp" alt="" width="62" height="56"><span>Kieran Gorman<br>Boxing Gym</span></a>
     <ul class="links">
       <li><a href="#classes">Classes</a></li>
       <li><a href="#start">Start here</a></li>
@@ -899,7 +930,7 @@ a.soc:hover{border-color:var(--y);background:var(--y)}
 <!-- HERO -->
 <section class="hero" aria-label="Kieran Gorman Boxing Gym">
   <div class="kgb" aria-hidden="true" id="kgb"></div>
-  <img class="fighter" id="fighter" alt="" fetchpriority="high">
+  <picture><source media="(max-width:760px)" srcset="assets/kieran/guard-grit-m.webp"><img class="fighter" id="fighter" alt="" fetchpriority="high" decoding="async" src="assets/kieran/guard-grit.webp"></picture>
   <div class="frame"><i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i><i class="cross c4"></i></div>
   <span class="mono side">Kieran Gorman · Head coach · Gateshead</span>
   <div class="stats" aria-label="KGB in numbers">
@@ -943,7 +974,7 @@ a.soc:hover{border-color:var(--y);background:var(--y)}
 
 <!-- HEAD COACH -->
 <section class="hc" id="kieran" aria-labelledby="hcH">
-  <img class="hcimg" src="assets/kieran/ring-red.webp" alt="Kieran Gorman in the ring after a fight" loading="lazy">
+  <picture><source media="(max-width:760px)" srcset="assets/kieran/ring-red-m.webp"><img class="hcimg" src="assets/kieran/ring-red.webp" alt="Kieran Gorman in the ring after a fight" loading="lazy" decoding="async"></picture>
   <div class="gorman" id="gorman" aria-hidden="true"><span>Gorman</span></div>
   <div class="wrap hcw">
     <div class="rv">
@@ -1065,7 +1096,7 @@ a.soc:hover{border-color:var(--y);background:var(--y)}
 </section>
 
 <!-- WOMEN + KIDS -->
-<section class="duo" aria-label="Women's and kids classes">
+<section class="duo" id="duo" aria-label="Women's and kids classes">
   <article class="pane" id="women">
     <span class="vlab" aria-hidden="true">Women's boxing · Gateshead</span>
     <img id="wImg" alt="" loading="lazy">
@@ -1085,6 +1116,7 @@ a.soc:hover{border-color:var(--y);background:var(--y)}
     <div class="row"><span class="cost" id="kCost"></span><a class="btn" data-k="dmUrl" href="https://ig.me/m/kierangormanboxinggym" target="_blank" rel="noopener">Ask about kids <i>→</i></a></div>
   </article>
 </section>
+<div class="wrap swipe duo-swipe" aria-hidden="true"><b>01 / 02</b><span class="bar"><i></i></span><span class="mono">Swipe</span></div>
 
 <!-- HYBOX -->
 <section class="hy" aria-labelledby="hyH">
@@ -1242,7 +1274,7 @@ a.soc:hover{border-color:var(--y);background:var(--y)}
 <footer>
   <div class="wrap fcols">
     <div class="fbrand">
-      <img src="assets/kieran/logo-t.png" alt="KGB, Kieran Gorman Boxing" width="95" height="86">
+      <img src="assets/kieran/logo-t.webp" alt="KGB, Kieran Gorman Boxing" width="95" height="86">
       <p class="moto">Train. Improve. Dominate.</p>
       <p>16 Saltmeadows Road, Gateshead <span class="ph">postcode</span></p>
       <a class="tlink y" data-k="mapUrl" href="https://www.google.com/maps/search/?api=1&amp;query=16+Saltmeadows+Road+Gateshead" target="_blank" rel="noopener">Get directions <i>→</i></a>
@@ -1275,14 +1307,15 @@ a.soc:hover{border-color:var(--y);background:var(--y)}
 document.documentElement.classList.add("js");
 const K = window.KGB, $ = id => document.getElementById(id);
 const gbp = n => `<span class="cur">£</span>${n}`;
-const px = (id, w = 1600) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const CAPW = Math.ceil(innerWidth * Math.min(devicePixelRatio || 1, 2) / 100) * 100;
+const px = (id, w = 1600) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${Math.min(w, CAPW)}`;
 const pxh = (id, h = 1400) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&h=${h}`;
 document.querySelectorAll("[data-k]").forEach(a => a.href = K[a.dataset.k]);
 
 /* stock placeholders until the gym is shot */
 const IMG = { hero: 15191059, poster: 37137273, band: 8736750, women: 8469889, kids: 6720433, hybox: 6166440, visit: 9968139, foot: 5862212,
   boxing: 4761673, fitness: 7188075, womenC: 8469889, kidsC: 6720433, pt: 33484151 };
-$("fighter").src = "assets/kieran/guard-grit.webp"; $("fighter").alt = "";
+
 $("sBox").textContent = K.team[0].record.boxing; $("sMma").textContent = K.team[0].record.mma;
 $("bandImg").src = px(IMG.band, 2000);
 $("wImg").src = px(IMG.women, 1400); $("kImg").src = px(IMG.kids, 1400);
@@ -1434,7 +1467,8 @@ function burst() { if (matchMedia("(prefers-reduced-motion: reduce)").matches) r
     box.appendChild(sp); } setTimeout(() => box.innerHTML = "", 1100); }
 
 /* 05 coaches: profile cards + profile view */
-K.team[0].img = "assets/kieran/training-grit.webp"; K.team[0].pimg = "assets/kieran/belt.webp";
+const PHONE = matchMedia("(max-width:760px)").matches;
+K.team[0].img = PHONE ? "assets/kieran/training-grit-m.webp" : "assets/kieran/training-grit.webp"; K.team[0].pimg = "assets/kieran/belt.webp";
 K.team.find(c => c.name === "Matt Earl").img = "assets/kieran/matt.webp";
 const first = n => n.split(" ")[0];
 $("cgrid").innerHTML = K.team.map((c, i) => `<article class="ccoach rv${i === 0 ? " lead" : ""}">
@@ -1627,6 +1661,17 @@ document.querySelectorAll(".swipe").forEach(h => {
   new MutationObserver(() => { el.scrollLeft = 0; upd(); }).observe(el, { childList: true });
   addEventListener("resize", upd); upd();
 });
+
+/* images fade in when they arrive instead of popping */
+const fadeIn = img => {
+  if (img.complete && img.naturalWidth) return;
+  if (img.closest(".hero,.cs-stage,#peek")) return;
+  img.classList.add("fade");
+  const done = () => { img.classList.remove("fade"); img.classList.add("fin"); };
+  img.addEventListener("load", done, { once: true }); img.addEventListener("error", () => img.classList.remove("fade"), { once: true });
+};
+document.querySelectorAll("img").forEach(fadeIn);
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.tagName === "IMG") fadeIn(n); else n.querySelectorAll("img").forEach(fadeIn); }))).observe(document.body, { childList: true, subtree: true });
 </script>
 </body>
 </html>
